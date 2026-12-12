@@ -44,9 +44,9 @@
 **目标：** 把 API、Tokenizer、Scheduler、Model Runner、缓存分配、流式响应及外部指标串起来。
 
 - [BBuf/AI-Infra-Auto-Driven-SKILLS](https://github.com/BBuf/AI-Infra-Auto-Driven-SKILLS) — **首读·工程技能库**。重点读 sglang-prod-incident-triage、llm-serving-capacity-planner、llm-torch-profiler-analysis、llm-serving-auto-benchmark；从日志、显存账本、性能 trace 和历史 PR 学习可复用的排障步骤。
-- [Agent-Assisted SGLang Development: An Initial Exploration](https://www.lmsys.org/blog/2026-07-02-agent-assisted-sglang-development/) — **2026-07·维护者**。如何把复现、CUDA 崩溃排查、性能分析、实验验收沉淀为可执行流程；沿原文技能链接阅读。
+- [Agent-Assisted SGLang Development: An Initial Exploration](https://www.lmsys.org/blog/2026-07-02-agent-assisted-sglang-development/) — **2026-07·维护者**。如何把复现、CUDA 崩溃排查、性能分析、实验验收沉淀为可执行流程；沿原文技能链接阅读。 附：[主仓 CI Workflow Orchestration Guide](https://github.com/sgl-project/sglang/blob/main/.agents/skills/ci-workflow-guide/SKILL.md)，主要讲 CI 分层、测试调度与故障定位，并不是线上 Serving 分诊手册。
 - [赵晨阳：SGLang 源码走读](https://github.com/zhaochenyang20/Awesome-ML-SYS-Tutorial/blob/main/sglang/code-walk-through/readme.md) — **首读·中文系列**。调度、运行时、并行与真实实现；先确认文章所用版本。
-- [SGLang Hyperparameter Tuning](https://docs.sglang.io/docs/advanced_features/hyperparameter_tuning) — **首读·官方**。token usage、queue length、schedule-conservativeness、mem-fraction-static。注意文档中的队列和高水位建议主要针对满载离线吞吐。
+- [SGLang Hyperparameter Tuning](https://docs.sglang.io/docs/advanced_features/hyperparameter_tuning) — **首读·官方**。token usage、queue length、schedule-conservativeness、mem-fraction-static。注意文档中的队列和高水位建议主要针对满载离线吞吐。 另附：[旧版文档 Markdown 源文件](https://github.com/sgl-project/sgl-project.github.io/blob/main/_sources/advanced_features/hyperparameter_tuning.md)（该仓库已于 2026-06-16 归档，只用于历史对照，优先当前文档）。
 - [SGLang Prometheus Metrics: A Guide for Production Monitoring](https://kuncoro.io/blog/sglang-prometheus-metrics-guide/) — **2026-01·第三方教程**。监控指标、PromQL、告警示例；命名、标签和阈值要与真实版本对照，不照抄。
 - [Production Metrics](https://docs.sglang.io/docs/references/production_metrics) — **官方字典**。指标定义、输出样例、Grafana 接入。
 - [metrics_collector.py](https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/observability/metrics_collector.py) — **新增·源码**。追指标类型、标签、采集和更新位置；按版本固定代码。
@@ -75,10 +75,10 @@
 
 - [AWS 中国：基于 SGLang 的大模型推理实践——从 benchmark 方法论到部署方案选型与调优](https://aws.amazon.com/cn/blogs/china/based-on-sglang-large-model-inference-practice/) — **首读·2026-07-21·交付实战**。先读测试规划、部署选型和 Debug 三节。包含混部/分离比较、TTFT/TPOT 反向变化、GPU 降频、Xid、网络等三层监控。
 - [AgentX - InferenceXv3: Does CUDA Moat Hold up in Agentic Inferencing?](https://newsletter.semianalysis.com/p/agentx-inferencexv3-does-cuda-moat) — **首读·2026-08-24·第三方实测**。完整母篇。重点读 Agentic Workloads、SGLang/Dynamo 优化、Methodology、Detailed Telemetry。学习会话回放、子 Agent 突发、缓存生命周期、路由和控制面开销；略读硬件商业比较。
-- [AgentX 完整技术版](https://inferencex.semianalysis.com/blog/agentx-inferencexv3-does-cuda-moat) — **母篇备用**。与上一条为同一来源，不重复阅读；抓取页面曾显示 unofficial deployment 提示，优先以 SemiAnalysis 原发布为准。
+- [AgentX 完整技术版](https://inferencex.semianalysis.com/blog/agentx-inferencexv3-does-cuda-moat) — **母篇备用**。与上一条为同一来源，不重复阅读；抓取页面曾显示 unofficial deployment 提示，优先以 SemiAnalysis 原发布为准。 [中文完整母篇](https://inferencex.semianalysis.com/zh/blog/agentx-inferencexv3-does-cuda-moat)（同一来源，中文伴读优先）。
 - [AgentX Methodology and Datasets](https://inferencex.semianalysis.com/infx/agentx) — **数据集入口**。区分 session、turn、request、subagent 的分母和不同上下文数据集；与原发布互证。
 - [DeepSeek V4 Pro：GB200 vs GB300 机架级分离部署](https://inferencex.semianalysis.com/zh/blog/deepseek-v4-pro-agentx-gb200-vs-gb300-disagg) — **母篇短文·可跳过**。冷 Prefill 突发时首字延迟与生成速率分化。
-- [DeepSeek V4 Pro: B200 vs B300 and the KV Cache Working Set](https://inferencex.semianalysis.com/blog/deepseek-v4-pro-agentx-b200-vs-b300-kv-working-set) — **母篇短文·可跳过**。缓存工作集容量与多级缓存命中拐点。
+- [DeepSeek V4 Pro: B200 vs B300 and the KV Cache Working Set](https://inferencex.semianalysis.com/blog/deepseek-v4-pro-agentx-b200-vs-b300-kv-working-set) — **母篇短文·可跳过**。缓存工作集容量与多级缓存命中拐点。 [中文版](https://inferencex.semianalysis.com/zh/blog/deepseek-v4-pro-agentx-b200-vs-b300-kv-working-set)。文中两组工作集约 4300 万和 2200 万 token，注意测试并发数也不同。
 - [MiniMax M3: Why B200 and B300 Beat Their Rack-Scale Counterparts](https://inferencex.semianalysis.com/blog/minimax-m3-agentx-b200-b300-vs-rack-scale) — **母篇短文·可跳过**。路由器与并行实现会限制机架规模的性价比；不是普适硬件排名。
 - [KVCache Cache in the Wild: Characterizing and Optimizing KVCache Cache at a Large Cloud Provider](https://arxiv.org/abs/2506.02634) — **新增·2025-06·生产 trace 论文**。阿里云通义服务集群真实请求轨迹；看时间局部性、缓存需求与负载感知缓存。
 - [A Year in LLM Serving: Workload Evolution, Caching and Load-Balancing](https://arxiv.org/html/2608.13573v2) — **新增·2026-09·生产 trace 论文**。Jon Durbin / Chutes，长周期真实生产数据，补足单个 AgentX 数据集的代表性限制。
@@ -102,9 +102,9 @@
 
 - [Unified Memory in SGLang: One Arena for Every Token Lifetime](https://www.lmsys.org/blog/2026-11-11-unified-memory/) — **首读·2026-11-11·官方设计**。Full/SWA/循环状态共享 arena；静态分池、碎片和移动成本。查启用条件与模型支持。
 - [How GLM5.3 Sparse Attention Affects HBM Memory Usage](https://newsletter.semianalysis.com/p/sparse-savings-persistent-demand-inside-glm53) — **首读·2026-09-28·原始发布**。Lightning Indexer、稀疏 MLA、IndexShare，区别容量与带宽。可能有订阅限制。
-- [GLM5.3 稀疏注意力技术版](https://inferencex.semianalysis.com/blog/sparse-savings-persistent-demand-inside-glm53) — **上一条备用**。公开技术部分，不作为独立证据。
+- [GLM5.3 稀疏注意力技术版](https://inferencex.semianalysis.com/blog/sparse-savings-persistent-demand-inside-glm53) — **上一条备用**。公开技术部分，不作为独立证据。 [中文版](https://inferencex.semianalysis.com/zh/blog/sparse-savings-persistent-demand-inside-glm53)；优先读稀疏注意力、IndexShare 与缓存层次相关章节。
 - [HiSparse: Turbocharging Sparse Attention with Hierarchical Memory](https://www.lmsys.org/blog/2026-04-10-sglang-hisparse/) — **首读·2026-04·官方实测**。稀疏访问与保留历史的矛盾、热缓冲区和主机内存换入。低并发可能负优化。
-- [XM-Sparse: High-Throughput Sparse-Attention LLM Serving over Scale-up Memory Pools](https://arxiv.org/abs/2611.22280) — **2026-11-17·论文**。热 KV buffer 和 K-index 占用、内存池及不同访问模式。
+- [XM-Sparse: High-Throughput Sparse-Attention LLM Serving over Scale-up Memory Pools](https://arxiv.org/abs/2611.22280) — **2026-11-17·论文**。热 KV buffer 和 K-index 占用、内存池及不同访问模式。 [HTML 全文 v1](https://arxiv.org/html/2611.22280v1)。
 - [SGLang and Miles Add Day-0 Support for Kimi K3](https://www.lmsys.org/blog/2026-07-27-kimi-k3-day0-support/) — **首读·2026-07·官方设计**。KDA 固定循环状态与 MLA 每 Token 状态、前缀树 checkpoint、写时复制、状态捐赠、ReplaySSM 和阶段异构并行。
 - [罗西的思考：KDA 对 AI Infra 的挑战与各家应对](https://www.cnblogs.com/rossiXYZ/p/23505200) — **2026-11·中文源码**。先看状态恢复和共享边界，再对照 SGLang/vLLM 实现。
 - [SGLang and Miles Add Day-0 Support for DeepSeek-V4.1](https://www.lmsys.org/blog/2026-09-10-deepseek-v41/) — **2026-09·官方设计**。跨层共享、压缩 KV、SWA bounded replay 和 Engram 放置；关注重放正确性与精度假设。
@@ -139,9 +139,9 @@
 - [Dynamo × SGLang backend](https://docs.nvidia.com/dynamo/knowledge-base/modular-components/backends/sg-lang/overview) — **官方**。集成能力、版本与依赖。
 - [AKS: Scaling multi-node LLM inference with NVIDIA Dynamo (Part 2)](https://blog.aks.azure.com/2026/01/22/dynamo-on-aks-part-2) — **新增·2026-01·Kubernetes 实践**。用 profiler 和 planner 将延迟目标变为弹性控制。
 - [TaiChi: Prefill-Decode Aggregation or Disaggregation? Unifying Both for Goodput-Optimized LLM Serving](https://arxiv.org/abs/2508.01989) — **2025-08·论文**。混部、分离在不同延迟目标下的优势区间。
-- [DolphinRouting: Cluster-Level Binary Routing for Disaggregated LLM Inference Serving](https://arxiv.org/abs/2610.40292) — **2026-10-29·论文**。基于原始输入、缓存调整后计算长度和解码需求选择请求路径；研究方案非默认能力。
+- [DolphinRouting: Cluster-Level Binary Routing for Disaggregated LLM Inference Serving](https://arxiv.org/abs/2610.40292) — **2026-10-29·论文**。基于原始输入、缓存调整后计算长度和解码需求选择请求路径；研究方案非默认能力。 [HTML 全文 v1](https://arxiv.org/html/2610.40292v1)。
 - [TokenScale: Timely and Accurate Autoscaling for Disaggregated LLM Serving with Token Velocity](https://arxiv.org/abs/2512.03416) — **新增·2025-12·论文**。阶段速率、背压的领先指标与突发时资源转换。
-- [UnifiedKV: Cross-Phase KV Pooling for Disaggregated Sparse LLM Serving](https://arxiv.org/abs/2612.15197) — **2026-12-09·预印本**。P/D HBM 需求互补，跨阶段借用显存；区分同节点高速互联和跨机，论文倍率不是线上预期。
+- [UnifiedKV: Cross-Phase KV Pooling for Disaggregated Sparse LLM Serving](https://arxiv.org/abs/2612.15197) — **2026-12-09·预印本**。P/D HBM 需求互补，跨阶段借用显存；区分同节点高速互联和跨机，论文倍率不是线上预期。 [HTML 全文](https://arxiv.org/html/2612.15197)。
 - [Heterogeneous CPU + GPU EPD Disaggregation to Boost VLM Serving](https://www.lmsys.org/blog/2026-06-01-hetero-epd/) — **2026-05-29·实测**。Intel/SGLang，多模态编码/预填充/解码分离及设备感知路由。
 - [NVIDIA: When to Use Encode-Prefill-Decode Disaggregation](https://developer.nvidia.com/blog/when-to-use-encode-prefill-decode-disaggregation-to-accelerate-multimodal-model-serving/) — **2026-09·实测**。图片处理、编码、传输、生成时间；收益取决于负载。
 - [llm-d vs NVIDIA Dynamo vs AIBrix](https://www.cloudraft.io/blog/llm-d-vs-nvidia-dynamo-vs-aibrix) — **2026-10·补充**。第三方控制面选型观点，需与官方文档对照。
@@ -158,7 +158,7 @@
 - [SGLang security update: improving request isolation](https://www.lmsys.org/blog/2026-10-26-cf-security/) — **同一事故的上游视角**。区分实际生产暴露的请求拒绝问题和调查中的相关在途 RDMA 写入/延迟释放竞态；学习缓存所有权、取消传播、回归验证与关联 PR。仅作防御及正确性学习。
 - [AWS 中国：750B MoE 模型从自建 RoCE 集群迁移至 AWS EFA](https://aws.amazon.com/cn/blogs/china/750-b-moe-model-roce-cluster-migration-aws-efa/) — **2026-06·客户需求驱动实测**。GLM-5.1-FP8 2P2D。区分流水线激活、MoE all-to-all 和 KV 传输三种流量，理解网络拓扑约束。
 - [执笔论英雄：SGLang PD 分离单节点通信方式](https://aicoding.csdn.net/6a686cfb662f9a54cb951c60.html) — **2026-07·中文工程笔记**。源码安装、Mooncake、单机通信路径；具体带宽和降级条件需验证，未确认 Gemini 所述 24 节系列。
-- [DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference](https://arxiv.org/abs/2602.21548) — **2026-02·论文与瓶颈实测**。P 侧存储网卡因历史 KV 加载拥塞而 D 侧闲置；学习问题刻画和数据路径设计。
+- [DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference](https://arxiv.org/abs/2602.21548) — **2026-02·论文与瓶颈实测**。P 侧存储网卡因历史 KV 加载拥塞而 D 侧闲置；学习问题刻画和数据路径设计。 [HTML 全文 v1](https://arxiv.org/html/2602.21548v1)；如需最新修订，以摘要页版本列表为准。
 - [Cloudflare: Open-sourcing Infire — Lessons from building an inference engine in Rust](https://blog.cloudflare.com/open-sourcing-infire/) — **2026-12-11·工程实录**。自建引擎探索、执行与调度边界，作为 SGLang 的外部参照。
 - [Cloudflare: How we built the most efficient inference engine for Cloudflare's network](https://blog.cloudflare.com/cloudflares-most-efficient-ai-inference-engine/) — **新增·2025-08·工程实录**。裸机和隔离运行时性能实验，与 Infire 后续文章结合。
 - [Discussion #29150: DeepSeek-V4-Pro P/D deployment](https://github.com/sgl-project/sglang/discussions/29150) — **用户部署求助**。多机分离启动与握手问题；不能将讨论中的猜测当已确认根因。
@@ -194,7 +194,7 @@
 - [BBuf](https://github.com/BBuf/AI-Infra-Auto-Driven-SKILLS)：排障技能库、性能分析、PR 证据；按问题选读。
 - [赵晨阳：Awesome-ML-SYS-Tutorial](https://github.com/zhaochenyang20/Awesome-ML-SYS-Tutorial)：中文 SGLang 与 AI Infra 源码系列。
 - [Luchang-Li：vLLM/SGLang 专栏](https://blog.csdn.net/u013701860/category_12930345.html)：源码和配比推导；与其 P/D 论文结合。
-- [罗西的思考：KDA 对 AI Infra 的挑战](https://www.cnblogs.com/rossiXYZ/p/23505200)：由已经核实的文章进入作者其他连载。
+- [罗西的思考：博客园主页](https://www.cnblogs.com/rossiXYZ/)；[KDA 对 AI Infra 的挑战](https://www.cnblogs.com/rossiXYZ/p/23505200)：由已核实文章进入作者的模型结构、系统工程与源码连载。
 - [HaoyangPing：SGLang 源码完全拆解（十二）](https://pinghaoyang.com.cn/articles/insights/posts/sglang-disaggregation/)：**新增**，2026-09，分离队列、目标页分配和跨实例传输；沿系列读其他模块。
 - [Ishan：Rate Matching](https://ishan.rs/rate-matching-disaggregation/)：**新增**，部署算账个人笔记。
 - [LMSYS 工程博客](https://www.lmsys.org/blog/)：维护者及合作伙伴的一手设计与实现。
@@ -235,5 +235,7 @@
 > 只学习指定原文（必要时沿其引用、源码与修复 PR 扩展），不要泛泛摘要。首先说明来源类型、版本、硬件、负载、比较基线及实验目标；提取反直觉结论与成立边界。将配置、请求生命周期、内部资源状态、外部监控指标和客户体感串为可验证的因果链，区分已观测、推断和待证伪。每个异常至少给出两个竞争解释与区分证据。新术语写全称，归入认知层级。每次只深入一个独立课题，最后给出一到两道虚构但现实的监控/故障诊断题，等我答完再复盘。不要把虚构题称为真实事故，不把论文或开放 PR 当已部署事实。若缺原文、依赖图或版本，应明确缺口而非脑补。
 
 ## 本版整理说明
+
+2026-12-12 补充：与 Gemini 导出的完整目录逐条比较（64 个不同超链接），已合并 10 个缺失的精确链接形式，包括中文翻译、论文 HTML 全文、归档文档源码、CI 技能及作者主页。它们是同源或延伸入口，不重复增加 96 条章节资源计数。两篇未成功抓取的 CSDN 原文继续保留为待核验线索；不因原文给出 URL 就视为已核实。
 
 依据 Gemini 多轮记录，使用网页检索和 Exa 的多方向搜索、原文/摘要抓取互证，额外扩充真实流量、生产运维、配比数学及源码。正式资源至少找到可读正文、摘要、源码或仓库内容；没有逐篇完整精读所有长文，也没有运行部署。部分网站在某个渠道不可读，使用替代渠道并优先原发布。关注 2025–2026，保留少量稍旧但直接有价值的工程实践。动态链接、main 分支、开放 Issue 的状态以后可能变化。只维护 README，不预建目录，不存付费原文或公司内部数据。
